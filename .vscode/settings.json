@@ -1,3 +1,6 @@
 {
-    "kiroAgent.configureMCP": "Disabled"
+    "kiroAgent.configureMCP": "Enabled",
+    "kiroAgent.trustedCommands": [
+        "npm test *"
+    ]
 }

@@ -228,7 +228,7 @@ enum ErrorCategory {
 - **CLI Framework**: Commander.js for argument parsing
 - **Terminal Control**: ANSI escape codes for animations and colors
 - **Data Storage**: JSON files in user's home directory
-- **Testing**: Jest for unit and integration testing
+- **Testing**: Vitest for unit and integration testing
 
 ### Performance Considerations
 - **Animation Smoothness**: Use setTimeout with appropriate intervals
