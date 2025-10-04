@@ -8,12 +8,14 @@
   },
   "scripts": {
     "dev": "tsc --watch",
-    "build": "tsc",
+    "build": "tsc && chmod +x dist/index.js",
     "test": "vitest --run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "start": "node dist/index.js",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "link": "npm run build && npm link",
+    "unlink": "npm unlink -g"
   },
   "keywords": [
     "cli",

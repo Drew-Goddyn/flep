@@ -1,6 +1,16 @@
 {
     "kiroAgent.configureMCP": "Enabled",
     "kiroAgent.trustedCommands": [
-        "npm test *"
+        "npm test *",
+        "npm list -g --depth=0 | grep flep",
+        "flep-coin-game --version",
+        "npm config *",
+        "ls -la /Users/drewgoddyn/.nodenv/versions/24.6.0/bin/ | grep flep",
+        "flep *",
+        "echo $PATH | grep -o '/Users/drewgoddyn/.nodenv/versions/24.6.0/bin'",
+        "/Users/drewgoddyn/.nodenv/versions/24.6.0/bin/flep *",
+        "npm run unlink",
+        "./dist/index.js --version && echo \"CLI version works\" && timeout 2s ./dist/index.js help >/dev/null 2>&1 && echo \"CLI help works\"",
+        "npm run test"
     ]
 }
