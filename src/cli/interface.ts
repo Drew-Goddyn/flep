@@ -423,20 +423,18 @@ export class TerminalCLIInterface implements CLIInterface {
    * Sanitizes user input to prevent injection attacks and remove dangerous characters
    */
   private sanitizeInput(input: string): string {
-    // Remove null bytes and control characters except newline and tab
-    let sanitized = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
-    
-    // Remove potential script injection patterns
-    sanitized = sanitized.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
-    sanitized = sanitized.replace(/javascript:/gi, '');
-    sanitized = sanitized.replace(/on\w+\s*=/gi, '');
-    
-    // Limit length to prevent buffer overflow attacks
-    if (sanitized.length > 1000) {
-      sanitized = sanitized.substring(0, 1000);
-    }
-    
-    return sanitized;
+    const withoutControlCharacters = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+    const limited = withoutControlCharacters.substring(0, 1000);
+    const escapeMap: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+      '`': '&#96;'
+    };
+
+    return limited.replace(/[&<>"'`]/g, (character) => escapeMap[character]);
   }
 
   /**
